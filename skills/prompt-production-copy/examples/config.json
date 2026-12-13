@@ -1,0 +1,11 @@
+{
+  "cut_headings": ["Change history", "Open items"],
+  "patches": [
+    {
+      "find": "[DECISION 2026-03-02: a guessed price cost us a refund once, so when the list has no price, say that the workshop will confirm it]",
+      "replace": "When the list has no price, say that the workshop will confirm it."
+    }
+  ],
+  "must_contain": ["RULE 1:", "RULE 2:", "RULE 3:", "RULE 4:", "RULE 5:"],
+  "long_note_chars": 60
+}

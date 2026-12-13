@@ -1,0 +1,5 @@
+Saved filters now stay on the export page
+
+If you export reports, the export page now remembers the last filter you used. You no longer need to set the date range again each time.
+
+The change applies to all accounts from today. To start fresh, select Clear filters at the top of the page. Your saved reports are not affected.
