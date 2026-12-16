@@ -1,8 +1,8 @@
-# check-ai-writing
+# check-ai-writing-kit
 
-![check-ai-writing](assets/banner.jpg)
+![check-ai-writing-kit](assets/banner.jpg)
 
-**Check what a language model wrote with code, so a rule you set is not a rule you only hope was followed.**
+**A kit of 4 Claude Code skills that together check what a language model wrote with code, so a rule you set is not a rule you only hope was followed.**
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-4%20skills-582377.svg)
 
@@ -54,17 +54,17 @@ flowchart LR
 ## Install
 
 ```bash
-git clone https://github.com/jenny-gecglr/check-ai-writing
+git clone https://github.com/jenny-gecglr/check-ai-writing-kit
 mkdir -p ~/.claude/skills
-cp -r check-ai-writing/skills/prompt-rules-as-code ~/.claude/skills/
+cp -r check-ai-writing-kit/skills/prompt-rules-as-code ~/.claude/skills/
 ```
 
-Change the skill name for another one, or copy all of them with `cp -r check-ai-writing/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
+Change the skill name for another one, or copy all of them with `cp -r check-ai-writing-kit/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
 
 To try a skill without installing it:
 
 ```bash
-cd check-ai-writing/skills/prompt-rules-as-code
+cd check-ai-writing-kit/skills/prompt-rules-as-code
 python scripts/selftest.py
 ```
 

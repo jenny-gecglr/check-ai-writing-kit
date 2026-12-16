@@ -103,8 +103,8 @@ The default limits are not universal. They come from one long-video channel, and
 ## Quick start
 
 ```
-git clone https://github.com/jenny-gecglr/check-ai-writing
-cd check-ai-writing/skills/video-script-checker
+git clone https://github.com/jenny-gecglr/check-ai-writing-kit
+cd check-ai-writing-kit/skills/video-script-checker
 python scripts/selftest.py
 python scripts/script_lint.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
 ```
@@ -137,9 +137,9 @@ A config only needs the groups you change. Merging is one level deep: a nested o
 
 ```
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/check-ai-writing
+git clone https://github.com/jenny-gecglr/check-ai-writing-kit
 mkdir -p ~/.claude/skills
-cp -r check-ai-writing/skills/video-script-checker ~/.claude/skills/
+cp -r check-ai-writing-kit/skills/video-script-checker ~/.claude/skills/
 ```
 
 Then ask Claude Code to check your script. `SKILL.md` tells it to show the raw output, to ask before it edits your script or changes a limit, and to stop after two rounds.
@@ -156,7 +156,7 @@ Then ask Claude Code to check your script. `SKILL.md` tells it to show the raw o
 
 | Kind of tool | Stronger than this at | What this adds |
 |---|---|---|
-| Prose linters such as Vale | Style guides, word lists, editor integration, many file formats | Script position rules and comparison with your earlier scripts |
+| Prose style checkers such as Vale | Style guides, word lists, editor integration, many file formats | Script position rules and comparison with your earlier scripts |
 | Readability libraries such as textstat | Many standard readability formulas, more languages | Rhythm and repetition findings tied to sentences |
 | Plagiarism services | Searching the web and large databases | Offline check against files you choose |
 | Asking a language model | Judging meaning, paraphrase, whether the script is interesting | The same numbers on every run |
