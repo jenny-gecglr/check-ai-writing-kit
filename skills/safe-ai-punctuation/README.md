@@ -1,4 +1,4 @@
-# llm-punctuation-guard
+# safe-ai-punctuation
 
 **Let a language model punctuate your transcript, then prove with code that it did not change a single word.**
 
@@ -54,8 +54,8 @@ flowchart TD
 ## Quick start
 
 ```
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
-cd llm-output-guardrails/skills/llm-punctuation-guard
+git clone https://github.com/jenny-gecglr/check-ai-writing
+cd check-ai-writing/skills/safe-ai-punctuation
 python scripts/selftest.py
 python scripts/punct_guard.py verify examples/talk_raw.txt examples/talk_punctuated_bad.txt
 python scripts/punct_guard.py verify examples/talk_raw.txt examples/talk_punctuated_good.txt
@@ -99,9 +99,9 @@ Exit codes: 0 fine, 1 words changed or punctuation missing, 2 input error.
 
 ```
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
+git clone https://github.com/jenny-gecglr/check-ai-writing
 mkdir -p ~/.claude/skills
-cp -r llm-output-guardrails/skills/llm-punctuation-guard ~/.claude/skills/
+cp -r check-ai-writing/skills/safe-ai-punctuation ~/.claude/skills/
 ```
 
 Then ask Claude Code to punctuate a transcript. `SKILL.md` makes it ask before text leaves your machine for another model, verify the result, and measure only after an OK.

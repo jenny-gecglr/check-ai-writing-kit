@@ -75,8 +75,8 @@ Note removal leaves alone: fenced code blocks (backtick fences), Markdown links,
 ## Quick start
 
 ```
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
-cd llm-output-guardrails/skills/prompt-production-copy
+git clone https://github.com/jenny-gecglr/check-ai-writing
+cd check-ai-writing/skills/prompt-production-copy
 python scripts/selftest.py
 python scripts/production_copy.py examples/master.md examples/production.md --config examples/config.json
 python scripts/production_copy.py examples/master.md examples/production.md --config examples/config.json --check
@@ -110,9 +110,9 @@ Exit codes: 0 written or up to date, 1 a check failed, 2 input error.
 
 ```
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
+git clone https://github.com/jenny-gecglr/check-ai-writing
 mkdir -p ~/.claude/skills
-cp -r llm-output-guardrails/skills/prompt-production-copy ~/.claude/skills/
+cp -r check-ai-writing/skills/prompt-production-copy ~/.claude/skills/
 ```
 
 Then ask Claude Code to build the production copy of your prompt. `SKILL.md` makes it agree the config with you and show every patch before applying it.

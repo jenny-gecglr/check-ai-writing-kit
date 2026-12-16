@@ -1,4 +1,4 @@
-# ai-script-craft-linter
+# video-script-checker
 
 **Find the measurable problems in a video script before you record it: flat rhythm, repeated phrases, lines reused from your earlier scripts, copied passages and misplaced calls to action.**
 
@@ -103,8 +103,8 @@ The default limits are not universal. They come from one long-video channel, and
 ## Quick start
 
 ```
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
-cd llm-output-guardrails/skills/ai-script-craft-linter
+git clone https://github.com/jenny-gecglr/check-ai-writing
+cd check-ai-writing/skills/video-script-checker
 python scripts/selftest.py
 python scripts/script_lint.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
 ```
@@ -137,9 +137,9 @@ A config only needs the groups you change. Merging is one level deep: a nested o
 
 ```
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
+git clone https://github.com/jenny-gecglr/check-ai-writing
 mkdir -p ~/.claude/skills
-cp -r llm-output-guardrails/skills/ai-script-craft-linter ~/.claude/skills/
+cp -r check-ai-writing/skills/video-script-checker ~/.claude/skills/
 ```
 
 Then ask Claude Code to check your script. `SKILL.md` tells it to show the raw output, to ask before it edits your script or changes a limit, and to stop after two rounds.

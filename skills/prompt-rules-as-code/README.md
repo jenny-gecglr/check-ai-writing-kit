@@ -73,8 +73,8 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
-cd llm-output-guardrails/skills/prompt-rules-as-code
+git clone https://github.com/jenny-gecglr/check-ai-writing
+cd check-ai-writing/skills/prompt-rules-as-code
 python -I -X utf8 scripts/selftest.py
 python -I -X utf8 scripts/rule_check.py matrix examples/rules.md
 python -I -X utf8 scripts/rule_check.py check examples/rules.md examples/draft_ok.txt
@@ -94,9 +94,9 @@ python -I -X utf8 scripts/rule_check.py check examples/rules.md examples/draft_b
 
 ```bash
 # skip the clone if you already have it
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
+git clone https://github.com/jenny-gecglr/check-ai-writing
 mkdir -p ~/.claude/skills
-cp -r llm-output-guardrails/skills/prompt-rules-as-code ~/.claude/skills/
+cp -r check-ai-writing/skills/prompt-rules-as-code ~/.claude/skills/
 ```
 
 Then ask, for example, "does the checker still match my prompt?". [SKILL.md](SKILL.md) has the assistant back up the tool, change it together with the prompt, and ask before the prompt is touched.

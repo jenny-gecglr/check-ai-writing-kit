@@ -1,6 +1,6 @@
-# llm-output-guardrails
+# check-ai-writing
 
-![llm-output-guardrails](assets/banner.jpg)
+![check-ai-writing](assets/banner.jpg)
 
 **Check what a language model wrote with code, so a rule you set is not a rule you only hope was followed.**
 
@@ -11,8 +11,8 @@
 | Skill | What it does | Needs |
 |---|---|---|
 | [prompt-rules-as-code](skills/prompt-rules-as-code/) | Keeps a master prompt and its Python checker in step with a rule matrix | Python 3 |
-| [ai-script-craft-linter](skills/ai-script-craft-linter/) | Measures rhythm, repetition, copying and call-to-action placement in a video script | Python 3 |
-| [llm-punctuation-guard](skills/llm-punctuation-guard/) | Proves that a model which punctuated a transcript changed no word | Python 3, a model of your choice |
+| [video-script-checker](skills/video-script-checker/) | Measures rhythm, repetition, copying and call-to-action placement in a video script | Python 3 |
+| [safe-ai-punctuation](skills/safe-ai-punctuation/) | Proves that a model which punctuated a transcript changed no word | Python 3, a model of your choice |
 | [prompt-production-copy](skills/prompt-production-copy/) | Builds a clean copy of a master prompt without your bracketed working notes | Python 3 |
 
 Every skill folder has its own `README.md` (examples, options, limits) and `SKILL.md`.
@@ -28,9 +28,9 @@ flowchart LR
     C --> D["Model writes a draft"]
     M --> R["prompt-rules-as-code"]
     D --> R
-    D --> L["ai-script-craft-linter"]
+    D --> L["video-script-checker"]
     T["Raw transcript"] --> P["Model adds punctuation"]
-    P --> G["llm-punctuation-guard"]
+    P --> G["safe-ai-punctuation"]
     R --> H{"You decide"}
     L --> H
     G --> H
@@ -54,17 +54,17 @@ flowchart LR
 ## Install
 
 ```bash
-git clone https://github.com/jenny-gecglr/llm-output-guardrails
+git clone https://github.com/jenny-gecglr/check-ai-writing
 mkdir -p ~/.claude/skills
-cp -r llm-output-guardrails/skills/prompt-rules-as-code ~/.claude/skills/
+cp -r check-ai-writing/skills/prompt-rules-as-code ~/.claude/skills/
 ```
 
-Change the skill name for another one, or copy all of them with `cp -r llm-output-guardrails/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
+Change the skill name for another one, or copy all of them with `cp -r check-ai-writing/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
 
 To try a skill without installing it:
 
 ```bash
-cd llm-output-guardrails/skills/prompt-rules-as-code
+cd check-ai-writing/skills/prompt-rules-as-code
 python scripts/selftest.py
 ```
 
