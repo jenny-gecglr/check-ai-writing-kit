@@ -1,14 +1,12 @@
 # check-ai-writing-kit
 
-![check-ai-writing-kit](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="check-ai-writing-kit" width="770">
 
 **A kit of 4 Claude Code skills that together check what a language model wrote with code, so a rule you set is not a rule you only hope was followed.**
 
 *Collection of Claude Code skills, each with a Python CLI*
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-4%20skills-582377.svg)
-
-## The skills
+A model told to keep every word, to follow your rule list or to stay away from your old scripts can still drift, and the result reads well enough that nobody notices. Each skill here checks one of those promises with a Python script and prints what failed, so the answer does not depend on asking a model.
 
 | Skill | What it does | Needs |
 |---|---|---|
@@ -17,7 +15,30 @@
 | [safe-ai-punctuation](skills/safe-ai-punctuation/) | Proves that a model which punctuated a transcript changed no word | Python 3, a model of your choice |
 | [prompt-production-copy](skills/prompt-production-copy/) | Builds a clean copy of a master prompt without your bracketed working notes | Python 3 |
 
+**Needs:** Python 3, standard library only. The checks call no model; the punctuation step of `safe-ai-punctuation` uses a model of your choice.
+
 Every skill folder has its own `README.md` (examples, options, limits) and `SKILL.md`.
+
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-4%20skills-582377.svg)
+
+## Try one skill
+
+safe-ai-punctuation on its example: a punctuated copy of a short talk in which four words were edited by hand.
+
+```bash
+git clone https://github.com/jenny-gecglr/check-ai-writing-kit
+cd check-ai-writing-kit/skills/safe-ai-punctuation
+python scripts/punct_guard.py verify examples/talk_raw.txt examples/talk_punctuated_bad.txt
+```
+
+```
+raw words: 161   punctuated words: 160   longest sentence: 19 words
+REMOVED at word 3: ...hello everyone [um -> ] today i want to...
+CHANGED at word 32: ...living in it it [does not -> doesn't] need much it needs...
+CHANGED at word 96: ...back but it was [sulky -> sluggish] for a few days...
+ADDED   at word 130: ...then flour and you [ -> simply] wait do not panic...
+FAIL: 4 difference(s). Do not use this punctuated file.
+```
 
 ## Where each one fits
 
@@ -53,7 +74,7 @@ flowchart LR
 |---|---|
 | [youtube-automation-competitor-analysis](https://github.com/jenny-gecglr/youtube-automation-competitor-analysis) | A full workflow from a competitor study to a master prompt and a first script. The tools here can check text written that way. |
 
-## Install
+## Install as Claude Code skills
 
 ```bash
 git clone https://github.com/jenny-gecglr/check-ai-writing-kit
@@ -62,13 +83,6 @@ cp -r check-ai-writing-kit/skills/prompt-rules-as-code ~/.claude/skills/
 ```
 
 Change the skill name for another one, or copy all of them with `cp -r check-ai-writing-kit/skills/* ~/.claude/skills/`. The commands are written for bash; on Windows use Git Bash.
-
-To try a skill without installing it:
-
-```bash
-cd check-ai-writing-kit/skills/prompt-rules-as-code
-python scripts/selftest.py
-```
 
 ## Limits
 
