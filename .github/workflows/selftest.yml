@@ -1,0 +1,29 @@
+name: selftest
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Self test, prompt-production-copy
+        working-directory: skills/prompt-production-copy
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, prompt-rules-as-code
+        working-directory: skills/prompt-rules-as-code
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, safe-ai-punctuation
+        working-directory: skills/safe-ai-punctuation
+        run: python -X utf8 scripts/selftest.py
+      - name: Self test, video-script-checker
+        working-directory: skills/video-script-checker
+        run: python -X utf8 scripts/selftest.py

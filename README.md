@@ -17,6 +17,8 @@ A model told to keep every word, to follow your rule list or to stay away from y
 
 **Needs:** Python 3, standard library only. The checks call no model; the punctuation step of `safe-ai-punctuation` uses a model of your choice.
 
+**Tested with:** Python 3.12 on Windows 11.
+
 Every skill folder has its own `README.md` (examples, options, limits) and `SKILL.md`.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-4%20skills-582377.svg)
