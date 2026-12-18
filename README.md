@@ -44,26 +44,50 @@ FAIL: 4 difference(s). Do not use this punctuated file.
 
 Each skill works on its own. You do not need the others to use one.
 
+How a check runs:
+
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","edgeLabelBackground":"#1F3026","tertiaryTextColor":"#C7B3A3"}}}%%
-flowchart LR
-    M["Master prompt"] --> C["prompt-production-copy"]
-    C --> D["Model writes a draft"]
-    M --> R["prompt-rules-as-code"]
-    D --> R
-    D --> L["video-script-checker"]
-    T["Raw transcript"] --> P["Model adds punctuation"]
-    P --> G["safe-ai-punctuation"]
-    R --> H{"You decide"}
-    L --> H
-    G --> H
-    H --> O["Text you accept"]
-    class M,D,T,P cBase
-    class C,R,L,G cTool
-    class H cGate
-    class O cOut
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026"}}}%%
+flowchart TD
+    I1["Master prompt with bracketed notes"]
+    I2["Rules file: check and review rules"]
+    I3["Draft text written by a model"]
+    I4["Raw transcript"]
+    O["Claude Code follows the steps in one SKILL.md"]
+    I1 --> O
+    I2 --> O
+    I3 --> O
+    I4 --> O
+    O --> H1{"User approves the config, limits or rule change"}
+    O --> H2{"User approves sending the transcript to a model"}
+    ST["selftest.py tests each checker before use"] -.-> P2
+    H1 --> P1["production_copy.py: cut sections, remove labelled notes, apply patches"]
+    H1 --> P2["rule_check.py matrix: each rule against each check"]
+    H1 --> P4["check_script.py: rhythm, repetition, overlap, copying, call to action"]
+    P1 --> G2{"Build checks pass"}
+    G2 -->|"no: exit 1, nothing written"| FX["Fix the config or the patches"]
+    FX --> H1
+    G2 -->|"yes"| Out1["Production copy for the model"]
+    Out1 -->|"READ THESE: long removed notes are listed"| H3{"User approves a patch for each long removed note"}
+    H3 --> P1
+    P2 --> G1{"Matrix clean"}
+    G1 -->|"no: matrix exits 1, and check would exit 2 and skip the draft"| H1
+    G1 -->|"yes: rule_check.py check runs on the draft"| Rep["Report per rule: exit 0 pass, 1 findings, 2 input error"]
+    P4 --> Rep
+    Rep --> H4{"User approves each fix; video-script-checker stops and asks after two rounds"}
+    H2 --> P3["punct_guard.py split and prompt"]
+    P3 --> A["A model the user chooses adds punctuation only"]
+    A --> V["punct_guard.py verify: compares the two word sequences"]
+    V -->|"FAIL: exit 1"| R["Resend the failing piece once, then stop and tell the user"]
+    R -.-> A
+    V -->|"OK"| Out3["Verified transcript, then punct_guard.py measure"]
+    class I1,I2,I3,I4,O,A cBase
+    class P1,P2,P3,P4,V,ST cTool
+    class H1,H2,H3,H4,G1,G2,R cGate
+    class FX cBase
+    class Out1,Rep,Out3 cOut
     classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
-    classDef cGate fill:#582377,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
+    classDef cGate fill:#4D1C2C,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
     classDef cTool fill:#C7B3A3,stroke:#8F8E66,color:#1D0C15,stroke-width:1.5px
     classDef cOut fill:#77732C,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
 ```
