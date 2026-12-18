@@ -2,6 +2,8 @@
 
 **Keep your reasons, dates and to-dos inside your master prompt, and give the model a clean copy built by code.**
 
+*Python CLI and Claude Code skill*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
 
 ## See it in ten seconds

@@ -4,6 +4,8 @@
 
 **A kit of 4 Claude Code skills that together check what a language model wrote with code, so a rule you set is not a rule you only hope was followed.**
 
+*Collection of Claude Code skills, each with a Python CLI*
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Claude Code skills](https://img.shields.io/badge/Claude%20Code-4%20skills-582377.svg)
 
 ## The skills
