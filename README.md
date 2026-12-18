@@ -47,7 +47,7 @@ Each skill works on its own. You do not need the others to use one.
 How a check runs:
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","tertiaryTextColor":"#C7B3A3","edgeLabelBackground":"#1F3026","secondaryColor":"#1F3026","tertiaryColor":"#1D0C15","clusterBkg":"#1D0C15","clusterBorder":"#8F8E66","titleColor":"#C7B3A3"}}}%%
 flowchart TD
     I1["Master prompt with bracketed notes"]
     I2["Rules file: check and review rules"]
@@ -87,9 +87,9 @@ flowchart TD
     class FX cBase
     class Out1,Rep,Out3 cOut
     classDef cBase fill:#1F3026,stroke:#8F8E66,color:#C7B3A3,stroke-width:1.5px
-    classDef cGate fill:#4D1C2C,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
+    classDef cGate fill:#582377,stroke:#A3787B,color:#E6D9CC,stroke-width:1.5px
     classDef cTool fill:#C7B3A3,stroke:#8F8E66,color:#1D0C15,stroke-width:1.5px
-    classDef cOut fill:#77732C,stroke:#C7B3A3,color:#F2E8DD,stroke-width:1.5px
+    classDef cOut fill:#8F8E66,stroke:#C7B3A3,color:#1D0C15,stroke-width:1.5px
 ```
 
 ## Related repositories
